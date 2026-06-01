@@ -84,10 +84,10 @@ function CTA() {
     <section id="community-banner" className="px-6 py-20 scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <div className="relative overflow-hidden rounded-2xl border border-primary/30 p-10 md:p-16 text-center min-h-[400px] flex items-center justify-center">
-          {/* Background Image */}
+          {/* Background Image - Changed to about-dna.jpg */}
           <div className="absolute inset-0 z-0">
             <img 
-              src={aboutMuscle} 
+              src={aboutDna} 
               alt="Community background" 
               className="w-full h-full object-cover"
             />
