@@ -12,13 +12,12 @@ import {
   Send,
   Check,
   Shield,
-  ShoppingCart,
-  Star,
-  Clock,
-  Award,
   Beaker,
   Microscope,
   FileText,
+  Award,
+  Clock,
+  Star,
 } from "lucide-react";
 import heroLab from "../assets/hero-lab.jpg";
 import aboutMuscle from "../assets/about-muscle.jpg";
@@ -26,22 +25,7 @@ import aboutDna from "../assets/about-dna.jpg";
 import aboutLab from "../assets/about-lab.jpg";
 import bottleMolecules from "../assets/bottle-molecules.jpg";
 import scientist from "../assets/scientist.jpg";
-
-// 14 Product Images Import
-import p1 from "../assets/1.png";
-import p2 from "../assets/2.png";
-import p3 from "../assets/3.png";
-import p4 from "../assets/4.png";
-import p5 from "../assets/5.png";
-import p6 from "../assets/6.png";
-import p7 from "../assets/7.png";
-import p8 from "../assets/8.png";
-import p9 from "../assets/9.png";
-import p10 from "../assets/10.png";
-import p11 from "../assets/11.png";
-import p12 from "../assets/12.png";
-import p13 from "../assets/13.png";
-import p14 from "../assets/14.png";
+import logo from "../assets/87.jpeg";
 
 const TikTokIcon = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -50,35 +34,15 @@ const TikTokIcon = ({ className }) => (
 );
 
 const TIKTOK_URL = "https://www.tiktok.com/@tru4mlabs?_r=1&_t=ZN-96ZwYzI26nm";
-const TELEGRAM_URL = "https://t.me/+9O4nbSwrYrUyNmFk";
+const TELEGRAM_URL = "https://t.me/+NGRfhcu1tJw3ZjJk";
 
-// Product Data with Images (4 Best Sellers)
-const bestSellers = [
-  { id: 1, name: "DSIP 5mg", category: "Peptides", price: "£12.00", salePrice: "£10.00", discount: "17%", image: p1 },
-  { id: 2, name: "ANDARINE S4", category: "SARMS", price: "£64.99", salePrice: "£49.99", discount: "23%", image: p2 },
-  { id: 3, name: "GHK-CU 50mg", category: "Peptides", price: "£29.99", salePrice: "£25.99", discount: "13%", image: p3, soldOut: true },
-  { id: 4, name: "MT2 10mg", category: "Peptides", price: "£29.99", salePrice: "£27.90", discount: "7%", image: p4 },
+const navItems = [
+  { name: "Home", id: "home" },
+  { name: "About", id: "about" },
+  { name: "Research", id: "research" },
+  { name: "Community", id: "community-banner" },
+  { name: "Contact", id: "contact" },
 ];
-
-// 6 Featured Compounds
-const featured = [
-  { id: 5, name: "Enclomiphene", category: "SARMS", price: "£79.99", salePrice: "£59.99", discount: "25%", image: p5 },
-  { id: 6, name: "MK-677 Ibutamoren", category: "SARMS", price: "£69.99", salePrice: "£54.99", discount: "21%", image: p6 },
-  { id: 7, name: "MK-2866 Ostarine", category: "SARMS", price: "£49.99", salePrice: "£44.99", discount: "10%", image: p7 },
-  { id: 8, name: "BPC-157", category: "Peptides", price: "£64.99", salePrice: "£49.99", discount: "23%", image: p8 },
-  { id: 11, name: "Arimistane", category: "PCT", price: "£64.99", salePrice: "£49.99", discount: "23%", image: p11 },
-  { id: 14, name: "Cardarine (GW501516)", category: "SARMS", price: "£64.99", salePrice: "£49.99", discount: "23%", image: p14, hot: true },
-];
-
-// 4 Research Offers (SALES)
-const sales = [
-  { id: 9, name: "PT141 10mg", category: "Peptides", price: "£29.99", salePrice: "£21.00", discount: "30%", image: p9 },
-  { id: 10, name: "Semax 5mg", category: "Peptides", price: "£18.00", salePrice: "£16.90", discount: "6%", image: p10 },
-  { id: 12, name: "BPC 5mg", category: "Peptides", price: "£19.99", salePrice: "£16.95", discount: "15%", image: p12 },
-  { id: 13, name: "CJC with DAC 2mg", category: "Peptides", price: "£29.99", salePrice: "£22.00", discount: "27%", image: p13 },
-];
-
-const navItems = ["Home", "About", "Research", "Catalog", "Community", "Contact"];
 
 const features = [
   { icon: FlaskConical, label: "Research\nFocused" },
@@ -109,72 +73,79 @@ const benefits = [
 
 function Logo() {
   return (
-    <div className="leading-none">
-      <div className="font-display text-3xl font-bold tracking-tight">
-        <span className="text-primary">TRU4M</span>
-      </div>
-      <div className="font-display text-xs tracking-[0.4em] text-foreground/80 mt-0.5">LABS</div>
+    <div className="flex items-center gap-3">
+      <img src={logo} alt="TRU4M LABS Logo" className="h-20 md:h-32 w-auto" />
     </div>
   );
 }
 
-function ProductCard({ product }) {
+function CTA() {
   return (
-    <div className="card-grad rounded-xl p-4 hover:border-primary/50 transition-all duration-300 group">
-      <div className="relative">
-        {product.discount && (
-          <span className="absolute top-0 left-0 bg-primary text-white text-xs font-bold px-2 py-1 rounded-md z-10">
-            -{product.discount}
-          </span>
-        )}
-        {product.hot && (
-          <span className="absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
-            HOT
-          </span>
-        )}
-        <div className="aspect-square bg-gradient-to-br from-primary/5 to-background rounded-lg flex items-center justify-center mb-3 overflow-hidden">
-          <img 
-            src={product.image} 
-            alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-          />
+    <section id="community-banner" className="px-6 py-20 scroll-mt-20">
+      <div className="max-w-7xl mx-auto">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/30 p-10 md:p-16 text-center min-h-[400px] flex items-center justify-center">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={aboutMuscle} 
+              alt="Community background" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/70" />
+          </div>
+          
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-primary/20 z-0" />
+          
+          <div className="relative z-10">
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+              READY TO JOIN
+              <br />
+              <span className="text-primary">THE COMMUNITY?</span>
+            </h2>
+            <p className="mt-5 max-w-xl mx-auto text-sm md:text-base text-white/80">
+              Join TRU4M LABS today and become part of a growing research community focused on education, discussions, and innovation.
+            </p>
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-8 py-4 text-sm font-bold text-white shadow-[0_0_40px_-5px] shadow-primary/70 hover:bg-primary/90 transition"
+            >
+              <Send className="h-4 w-4" /> JOIN THE TELEGRAM COMMUNITY
+            </a>
+          </div>
         </div>
       </div>
-      <h3 className="font-bold text-white text-sm mb-0.5">{product.name}</h3>
-      <p className="text-xs text-muted-foreground mb-2">{product.category}</p>
-      <div className="flex items-center gap-2">
-        <span className="text-primary font-bold text-sm">£{product.salePrice}</span>
-        <span className="text-muted-foreground text-xs line-through">£{product.price}</span>
-      </div>
-      {product.soldOut ? (
-        <button className="w-full mt-3 bg-white/10 text-white/50 rounded-md py-2 text-xs font-semibold cursor-not-allowed">
-          SOLD OUT
-        </button>
-      ) : (
-        <button className="w-full mt-3 bg-primary/20 hover:bg-primary text-white rounded-md py-2 text-xs font-semibold transition flex items-center justify-center gap-2">
-          <ShoppingCart className="w-3 h-3" /> ADD TO CART
-        </button>
-      )}
-    </div>
+    </section>
   );
 }
 
 function Index() {
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* NAV */}
       <header className="absolute top-0 left-0 right-0 z-50">
-        <nav className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
-          <Logo />
+        <nav className="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6 flex items-center justify-between">
+          <button onClick={() => scrollToSection("home")} className="cursor-pointer">
+            <Logo />
+          </button>
           <ul className="hidden lg:flex items-center gap-8 text-sm">
-            {navItems.map((n, i) => (
-              <li key={n}>
-                <a
-                  href={`#${n.toLowerCase()}`}
-                  className={`hover:text-primary transition-colors ${i === 0 ? "text-primary border-b-2 border-primary pb-1" : "text-foreground/90"}`}
+            {navItems.map((item, i) => (
+              <li key={item.name}>
+                <button
+                  onClick={() => scrollToSection(item.id)}
+                  className={`hover:text-primary transition-colors ${i === 0 ? "text-primary border-b-2 border-primary pb-1" : "text-foreground/90"} cursor-pointer`}
                 >
-                  {n}
-                </a>
+                  {item.name}
+                </button>
               </li>
             ))}
           </ul>
@@ -189,37 +160,37 @@ function Index() {
         </nav>
       </header>
 
-      {/* HERO */}
-      <section className="relative pt-32 pb-12 px-6">
+      {/* HERO - Home Section */}
+      <section id="home" className="relative pt-40 md:pt-32 pb-12 px-4 md:px-6 scroll-mt-20">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-primary text-sm font-semibold tracking-[0.3em] mb-4">
+            <p className="text-primary text-xs md:text-sm font-semibold tracking-[0.3em] mb-4">
               WELCOME TO TRU4M LABS
             </p>
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
+            <h1 className="font-display text-3xl md:text-5xl lg:text-7xl font-bold leading-[1.05] mb-6">
               THE UK'S LEADING
               <br />
               <span className="text-primary">RESEARCH COMPOUND</span>
               <br />
               MANUFACTURER
             </h1>
-            <p className="text-muted-foreground max-w-lg mb-8 leading-relaxed">
+            <p className="text-muted-foreground max-w-lg mb-8 leading-relaxed text-sm md:text-base">
               Precision Selective Androgen Receptor Modulators (SARMs) and research peptides for advanced investigational applications. Every compound is lab-tested for quality and consistency.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#catalog"
-                className="inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-primary-foreground font-display tracking-wider px-7 py-4 rounded-md red-glow transition"
+            <div className="flex flex-wrap gap-3 md:gap-4">
+              <button
+                onClick={() => scrollToSection("community-banner")}
+                className="inline-flex items-center gap-2 md:gap-3 bg-primary hover:bg-primary/90 text-primary-foreground font-display tracking-wider px-5 md:px-7 py-3 md:py-4 rounded-md text-xs md:text-sm red-glow transition cursor-pointer"
               >
-                <Beaker className="w-4 h-4" /> EXPLORE CATALOG
-              </a>
+                <Send className="w-3 h-3 md:w-4 md:h-4" /> JOIN COMMUNITY
+              </button>
               <a
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-transparent border border-border hover:border-primary text-foreground font-display tracking-wider px-7 py-4 rounded-md transition"
+                className="inline-flex items-center gap-2 md:gap-3 bg-transparent border border-border hover:border-primary text-foreground font-display tracking-wider px-5 md:px-7 py-3 md:py-4 rounded-md text-xs md:text-sm transition"
               >
-                <Send className="w-4 h-4" /> JOIN RESEARCH COMMUNITY
+                <Send className="w-3 h-3 md:w-4 md:h-4" /> JOIN RESEARCH COMMUNITY
               </a>
             </div>
           </div>
@@ -235,12 +206,12 @@ function Index() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-12 card-grad rounded-xl p-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="max-w-7xl mx-auto mt-8 md:mt-12 card-grad rounded-xl p-4 md:p-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
             {features.map((f) => (
-              <div key={f.label} className="flex items-center gap-3">
-                <f.icon className="w-7 h-7 text-primary shrink-0" />
-                <span className="text-sm font-semibold whitespace-pre-line leading-tight">
+              <div key={f.label} className="flex items-center gap-2 md:gap-3">
+                <f.icon className="w-5 h-5 md:w-7 md:h-7 text-primary shrink-0" />
+                <span className="text-xs md:text-sm font-semibold whitespace-pre-line leading-tight">
                   {f.label}
                 </span>
               </div>
@@ -250,28 +221,28 @@ function Index() {
       </section>
 
       {/* ENGINEERED FOR SCIENTIFIC PRECISION */}
-      <section className="px-6 py-16">
+      <section className="px-4 md:px-6 py-12 md:py-16">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
             Engineered for <span className="text-primary">Scientific Precision</span>
           </h2>
-          <p className="text-muted-foreground max-w-3xl mx-auto mb-12">
+          <p className="text-muted-foreground max-w-3xl mx-auto mb-8 md:mb-12 text-sm md:text-base">
             Tru4m Labs offers high-integrity SARMs, peptides, and specialty materials tailored for structured research environments. Every compound is lab-tested to meet rigorous standards for quality and consistency.
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="card-grad rounded-xl p-6 text-center">
-              <Award className="w-10 h-10 text-primary mx-auto mb-3" />
-              <h3 className="font-bold text-white mb-2">Research Grade</h3>
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+            <div className="card-grad rounded-xl p-4 md:p-6 text-center">
+              <Award className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-3" />
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">Research Grade</h3>
               <p className="text-xs text-muted-foreground">High-purity compounds for advanced research applications</p>
             </div>
-            <div className="card-grad rounded-xl p-6 text-center">
-              <FlaskConical className="w-10 h-10 text-primary mx-auto mb-3" />
-              <h3 className="font-bold text-white mb-2">Lab Tested</h3>
+            <div className="card-grad rounded-xl p-4 md:p-6 text-center">
+              <FlaskConical className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-3" />
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">Lab Tested</h3>
               <p className="text-xs text-muted-foreground">Third-party verified for identity and purity</p>
             </div>
-            <div className="card-grad rounded-xl p-6 text-center">
-              <Clock className="w-10 h-10 text-primary mx-auto mb-3" />
-              <h3 className="font-bold text-white mb-2">UK Based</h3>
+            <div className="card-grad rounded-xl p-4 md:p-6 text-center">
+              <Clock className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-3" />
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">UK Based</h3>
               <p className="text-xs text-muted-foreground">Leading UK manufacturer and supplier</p>
             </div>
           </div>
@@ -279,22 +250,22 @@ function Index() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="px-6 py-20">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <section id="about" className="px-4 md:px-6 py-16 md:py-20 scroll-mt-20">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
           <div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-2">ABOUT</h2>
-            <h3 className="font-display text-4xl md:text-5xl font-bold mb-2">
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-2">ABOUT</h2>
+            <h3 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-2">
               <span className="text-primary">TRU4M</span> LABS
             </h3>
             <div className="w-16 h-1 bg-primary mb-6" />
-            <p className="text-muted-foreground mb-4 leading-relaxed">
+            <p className="text-muted-foreground mb-4 leading-relaxed text-sm md:text-base">
               Tru4m Labs is the UK's leading manufacturer and supplier of cutting-edge, precision Selective Androgen Receptor Modulators (SARMs) and research peptides.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
               Our catalog supports academic, laboratory, and investigational use only. Every compound undergoes rigorous third-party testing to meet high standards for quality, purity, and consistency.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2 md:gap-3">
             {[aboutMuscle, aboutDna, aboutLab].map((src, i) => (
               <div key={i} className="overflow-hidden rounded-lg skew-card aspect-[3/4]">
                 <img src={src} alt="Research laboratory" loading="lazy" className="w-full h-full object-cover" />
@@ -305,26 +276,26 @@ function Index() {
       </section>
 
       {/* RESEARCH APPLICATIONS */}
-      <section id="research" className="px-6 py-16">
-        <div className="max-w-7xl mx-auto card-grad rounded-xl p-8 md:p-12">
-          <div className="flex items-center justify-center gap-4 mb-10">
-            <div className="h-px w-12 bg-primary" />
-            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-wider">
+      <section id="research" className="px-4 md:px-6 py-12 md:py-16 scroll-mt-20">
+        <div className="max-w-7xl mx-auto card-grad rounded-xl p-6 md:p-8 lg:p-12">
+          <div className="flex items-center justify-center gap-4 mb-8 md:mb-10">
+            <div className="h-px w-8 md:w-12 bg-primary" />
+            <h2 className="font-display text-xl md:text-2xl lg:text-3xl font-bold tracking-wider">
               RESEARCH APPLICATIONS
             </h2>
-            <div className="h-px w-12 bg-primary" />
+            <div className="h-px w-8 md:w-12 bg-primary" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
             {researchAreas.map((a) => (
               <div
                 key={a.title}
-                className="card-grad rounded-lg p-5 text-center hover:border-primary/60 transition"
+                className="card-grad rounded-lg p-3 md:p-5 text-center hover:border-primary/60 transition"
               >
-                <a.icon className="w-10 h-10 text-primary mx-auto mb-3" />
-                <h4 className="font-display font-bold text-sm whitespace-pre-line mb-2">
+                <a.icon className="w-8 h-8 md:w-10 md:h-10 text-primary mx-auto mb-2 md:mb-3" />
+                <h4 className="font-display font-bold text-xs md:text-sm whitespace-pre-line mb-1 md:mb-2">
                   {a.title}
                 </h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">{a.desc}</p>
+                <p className="text-[10px] md:text-xs text-muted-foreground leading-relaxed">{a.desc}</p>
               </div>
             ))}
           </div>
@@ -332,18 +303,18 @@ function Index() {
       </section>
 
       {/* REVIEWS SECTION */}
-      <section className="px-6 py-16">
+      <section className="px-4 md:px-6 py-12 md:py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+          <div className="text-center mb-8 md:mb-10">
+            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
               Frequently Cited in <span className="text-primary">Research Settings</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
               Trusted by researchers and investigators for compound purity and research consistency
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            <div className="card-grad rounded-xl p-6">
+            <div className="card-grad rounded-xl p-5 md:p-6">
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-primary text-primary" />)}
               </div>
@@ -358,7 +329,7 @@ function Index() {
                 </div>
               </div>
             </div>
-            <div className="card-grad rounded-xl p-6">
+            <div className="card-grad rounded-xl p-5 md:p-6">
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-primary text-primary" />)}
               </div>
@@ -377,74 +348,30 @@ function Index() {
         </div>
       </section>
 
-      {/* PRODUCT CATALOG */}
-      <section id="catalog" className="px-6 py-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-              Research-Grade <span className="text-primary">Compounds</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              High-purity compounds trusted by professionals for investigative and laboratory use. Each product is verified through third-party testing.
-            </p>
-          </div>
-
-          {/* BEST SELLERS - 4 Products */}
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-6">
-              <TrendingUp className="w-6 h-6 text-primary" />
-              <h3 className="font-display text-xl font-bold">BEST SELLERS</h3>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
-              {bestSellers.map(product => <ProductCard key={product.id} product={product} />)}
-            </div>
-          </div>
-
-          {/* FEATURED COMPOUNDS - 6 Products */}
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-6">
-              <Award className="w-6 h-6 text-primary" />
-              <h3 className="font-display text-xl font-bold">FEATURED COMPOUNDS</h3>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {featured.map(product => <ProductCard key={product.id} product={product} />)}
-            </div>
-          </div>
-
-          {/* RESEARCH OFFERS (SALES) - 4 Products */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <ShoppingCart className="w-6 h-6 text-primary" />
-              <h3 className="font-display text-xl font-bold">RESEARCH OFFERS</h3>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
-              {sales.map(product => <ProductCard key={product.id} product={product} />)}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* CTA BANNER - Community Section */}
+      <CTA />
 
       {/* DRIVEN BY DATA */}
-      <section className="px-6 py-16">
-        <div className="max-w-7xl mx-auto card-grad rounded-xl p-8 md:p-12 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+      <section className="px-4 md:px-6 py-12 md:py-16">
+        <div className="max-w-7xl mx-auto card-grad rounded-xl p-6 md:p-8 lg:p-12 text-center">
+          <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
             Driven by Data. <span className="text-primary">Built for Research.</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-6 md:mb-8 text-sm md:text-base">
             Every product undergoes third-party testing to meet rigorous purity and accuracy standards. 
             Our catalog supports structured study across a wide range of models and investigative settings.
           </p>
-          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
             <div>
-              <div className="text-primary text-2xl font-bold">50+</div>
+              <div className="text-primary text-xl md:text-2xl font-bold">50+</div>
               <div className="text-xs text-muted-foreground">Research Compounds</div>
             </div>
             <div>
-              <div className="text-primary text-2xl font-bold">99%+</div>
+              <div className="text-primary text-xl md:text-2xl font-bold">99%+</div>
               <div className="text-xs text-muted-foreground">Average Purity</div>
             </div>
             <div>
-              <div className="text-primary text-2xl font-bold">3rd Party</div>
+              <div className="text-primary text-xl md:text-2xl font-bold">3rd Party</div>
               <div className="text-xs text-muted-foreground">Lab Verified</div>
             </div>
           </div>
@@ -452,39 +379,39 @@ function Index() {
       </section>
 
       {/* FAQ / EDUCATIONAL SECTION */}
-      <section className="px-6 py-16">
+      <section className="px-4 md:px-6 py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display text-3xl font-bold text-center mb-10">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8 md:mb-10">
             Research <span className="text-primary">Education</span>
           </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="card-grad rounded-xl p-6">
-              <h3 className="font-bold text-white mb-2">What are SARMs, and how are they studied?</h3>
-              <p className="text-sm text-muted-foreground">Selective Androgen Receptor Modulators (SARMs) are research compounds studied for their tissue-specific activity in investigational models.</p>
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+            <div className="card-grad rounded-xl p-5 md:p-6">
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">What are SARMs, and how are they studied?</h3>
+              <p className="text-xs md:text-sm text-muted-foreground">Selective Androgen Receptor Modulators (SARMs) are research compounds studied for their tissue-specific activity in investigational models.</p>
             </div>
-            <div className="card-grad rounded-xl p-6">
-              <h3 className="font-bold text-white mb-2">What's the difference between peptides and SARMs?</h3>
-              <p className="text-sm text-muted-foreground">Peptides are chains of amino acids, while SARMs are non-steroidal compounds. Both are studied for different research applications.</p>
+            <div className="card-grad rounded-xl p-5 md:p-6">
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">What's the difference between peptides and SARMs?</h3>
+              <p className="text-xs md:text-sm text-muted-foreground">Peptides are chains of amino acids, while SARMs are non-steroidal compounds. Both are studied for different research applications.</p>
             </div>
-            <div className="card-grad rounded-xl p-6">
-              <h3 className="font-bold text-white mb-2">Research protocols and best practices</h3>
-              <p className="text-sm text-muted-foreground">Proper research protocols ensure accurate data collection and reproducible results in laboratory settings.</p>
+            <div className="card-grad rounded-xl p-5 md:p-6">
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">Research protocols and best practices</h3>
+              <p className="text-xs md:text-sm text-muted-foreground">Proper research protocols ensure accurate data collection and reproducible results in laboratory settings.</p>
             </div>
-            <div className="card-grad rounded-xl p-6">
-              <h3 className="font-bold text-white mb-2">Quality assurance and testing standards</h3>
-              <p className="text-sm text-muted-foreground">All compounds undergo rigorous third-party testing for identity, purity, and consistency.</p>
+            <div className="card-grad rounded-xl p-5 md:p-6">
+              <h3 className="font-bold text-white text-sm md:text-base mb-2">Quality assurance and testing standards</h3>
+              <p className="text-xs md:text-sm text-muted-foreground">All compounds undergo rigorous third-party testing for identity, purity, and consistency.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* NEWSLETTER SIGNUP */}
-      <section className="px-6 py-16">
-        <div className="max-w-4xl mx-auto card-grad rounded-xl p-8 md:p-12 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">
+      <section className="px-4 md:px-6 py-12 md:py-16">
+        <div className="max-w-4xl mx-auto card-grad rounded-xl p-6 md:p-8 lg:p-12 text-center">
+          <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold mb-3">
             Stay Informed. <span className="text-primary">Stay Ahead.</span>
           </h2>
-          <p className="text-muted-foreground mb-6">
+          <p className="text-muted-foreground mb-6 text-sm md:text-base">
             Sign up for Research Updates and New Compound Releases
           </p>
           <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
@@ -504,13 +431,13 @@ function Index() {
       </section>
 
       {/* DISCLAIMER */}
-      <section className="px-6 pb-10">
-        <div className="max-w-7xl mx-auto card-grad rounded-xl p-6 grid lg:grid-cols-[1fr_auto] gap-6 items-center overflow-hidden relative">
+      <section className="px-4 md:px-6 pb-10">
+        <div className="max-w-7xl mx-auto card-grad rounded-xl p-5 md:p-6 grid lg:grid-cols-[1fr_auto] gap-6 items-center overflow-hidden relative">
           <div className="flex gap-4">
-            <Shield className="w-10 h-10 text-primary shrink-0" />
+            <Shield className="w-8 h-8 md:w-10 md:h-10 text-primary shrink-0" />
             <div>
-              <h4 className="font-display font-bold mb-1">RESEARCH DISCLAIMER</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <h4 className="font-display font-bold mb-1 text-sm md:text-base">RESEARCH DISCLAIMER</h4>
+              <p className="text-[10px] md:text-xs text-muted-foreground leading-relaxed">
                 TRU4M LABS compounds are intended for educational, informational, and research purposes only. 
                 All products are for laboratory research use only. Not for human consumption or clinical application. 
                 Always follow proper research protocols and safety guidelines.
@@ -521,28 +448,30 @@ function Index() {
             src={scientist}
             alt="Research scientist"
             loading="lazy"
-            className="hidden lg:block w-64 h-32 object-cover rounded-md"
+            className="hidden lg:block w-48 md:w-64 h-24 md:h-32 object-cover rounded-md"
           />
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer id="contact" className="px-6 py-12 border-t border-border/40">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+      <footer id="contact" className="px-4 md:px-6 py-8 md:py-12 border-t border-border/40 scroll-mt-20">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 md:gap-10">
           <div>
-            <Logo />
-            <p className="text-xs tracking-[0.3em] text-muted-foreground mt-4">
+            <div className="flex items-center gap-3 mb-2">
+              <img src={logo} alt="TRU4M LABS Logo" className="h-20 md:h-28 w-auto" />
+            </div>
+            <p className="text-[10px] md:text-xs tracking-[0.3em] text-muted-foreground mt-2">
               RESEARCH · EDUCATION · INNOVATION
             </p>
           </div>
           <div>
             <h5 className="font-display font-bold mb-4 text-sm tracking-wider">QUICK LINKS</h5>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary">Home</a></li>
-              <li><a href="#about" className="hover:text-primary">About Us</a></li>
-              <li><a href="#research" className="hover:text-primary">Research Applications</a></li>
-              <li><a href="#catalog" className="hover:text-primary">Research Catalog</a></li>
-              <li><a href="#community" className="hover:text-primary">Community</a></li>
+              <li><button onClick={() => scrollToSection("home")} className="hover:text-primary cursor-pointer">Home</button></li>
+              <li><button onClick={() => scrollToSection("about")} className="hover:text-primary cursor-pointer">About Us</button></li>
+              <li><button onClick={() => scrollToSection("research")} className="hover:text-primary cursor-pointer">Research Applications</button></li>
+              <li><button onClick={() => scrollToSection("community-banner")} className="hover:text-primary cursor-pointer">Community</button></li>
+              <li><button onClick={() => scrollToSection("contact")} className="hover:text-primary cursor-pointer">Contact</button></li>
             </ul>
           </div>
           <div>
@@ -567,7 +496,7 @@ function Index() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-border/40 text-center text-xs text-muted-foreground">
+        <div className="max-w-7xl mx-auto mt-8 md:mt-10 pt-6 border-t border-border/40 text-center text-xs text-muted-foreground">
           © 2024 TRU4M LABS. All Rights Reserved. For Research Use Only.
         </div>
       </footer>
